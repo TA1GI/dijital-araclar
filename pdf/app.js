@@ -33,12 +33,17 @@
     ];
 
     const PAGE_PRESETS = {
+        'A0': [2383.94, 3370.39],
+        'A1': [1683.78, 2383.94],
+        'A2': [1190.55, 1683.78],
         'A3': [841.89, 1190.55],
         'A4': [595.28, 841.89],
         'A5': [419.53, 595.28],
         'B5': [498.90, 708.66],
         'Letter': [612, 792],
         'Legal': [612, 1008],
+        'Tabloid': [792, 1224],
+        'Executive': [522, 756],
     };
 
     /* ---- State ---- */
@@ -765,32 +770,46 @@
             <div class="form-group">
                 <label class="form-label">Hedef Boyut</label>
                 <select class="form-select" id="opt-resize-preset">
-                    <option value="A4">A4 (210×297 mm)</option>
+                    <option value="A0">A0 (841×1189 mm)</option>
+                    <option value="A1">A1 (594×841 mm)</option>
+                    <option value="A2">A2 (420×594 mm)</option>
                     <option value="A3">A3 (297×420 mm)</option>
+                    <option value="A4" selected>A4 (210×297 mm)</option>
                     <option value="A5">A5 (148×210 mm)</option>
                     <option value="B5">B5 (176×250 mm)</option>
                     <option value="Letter">Letter (8.5×11 in)</option>
                     <option value="Legal">Legal (8.5×14 in)</option>
-                    <option value="custom">Özel Boyut</option>
+                    <option value="Tabloid">Tabloid (11×17 in)</option>
+                    <option value="Executive">Executive (7.25×10.5 in)</option>
+                    <option value="custom">Özel Boyut (Görenek)</option>
                 </select>
             </div>
-            <div id="custom-size-group" style="display:none">
+            <div id="custom-size-group">
+                <div class="form-group">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px;font-size:0.9rem;">
+                        <label class="radio-option active"><input type="radio" name="resize-unit" value="mm" checked> Milimetre</label>
+                        <label class="radio-option"><input type="radio" name="resize-unit" value="in"> İnç</label>
+                        <label class="radio-option"><input type="radio" name="resize-unit" value="percent"> Yüzde</label>
+                        <div style="flex-grow:1"></div>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="opt-resize-keep-aspect"> 🔒 Oranı kilitle</label>
+                    </div>
+                </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label">Genişlik (mm)</label>
-                        <input class="form-input" id="opt-resize-w" type="number" value="210" min="10">
+                        <label class="form-label" id="label-resize-w">Genişlik (mm)</label>
+                        <input class="form-input" id="opt-resize-w" type="number" value="210" min="1" step="any">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Yükseklik (mm)</label>
-                        <input class="form-input" id="opt-resize-h" type="number" value="297" min="10">
+                        <label class="form-label" id="label-resize-h">Yükseklik (mm)</label>
+                        <input class="form-input" id="opt-resize-h" type="number" value="297" min="1" step="any">
                     </div>
                 </div>
             </div>
-            <div class="form-group">
+            <div class="form-group" id="resize-content-scale-group">
                 <label class="form-label">İçerik Ölçekleme</label>
                 <div class="radio-group">
-                    <label class="radio-option active"><input type="radio" name="resize-mode" value="fit" checked> Sığdır (en-boy oranını koru)</label>
-                    <label class="radio-option"><input type="radio" name="resize-mode" value="stretch"> Gerdır (sayfayı doldur)</label>
+                    <label class="radio-option active"><input type="radio" name="resize-mode" value="fit" checked> İçeriği sığdır (Boşluk bırakabilir)</label>
+                    <label class="radio-option"><input type="radio" name="resize-mode" value="stretch"> İçeriği esnet (Sayfayı doldur)</label>
                 </div>
             </div>
             <div class="form-group">
@@ -801,8 +820,120 @@
                 </div>
             </div>`;
         initRadioGroups(body);
-        $('#opt-resize-preset').addEventListener('change', e => {
-            $('#custom-size-group').style.display = e.target.value === 'custom' ? '' : 'none';
+        
+        const presetSelect = $('#opt-resize-preset');
+        const wInput = $('#opt-resize-w');
+        const hInput = $('#opt-resize-h');
+        const aspectCheck = $('#opt-resize-keep-aspect');
+        const unitRadios = document.querySelectorAll('input[name="resize-unit"]');
+        const wLabel = $('#label-resize-w');
+        const hLabel = $('#label-resize-h');
+
+        let aspectRatio = wInput.value / hInput.value || 1;
+        let currentUnit = 'mm';
+
+        const standardSizes = {
+            'A0': { w: 841, h: 1189, unit: 'mm' },
+            'A1': { w: 594, h: 841, unit: 'mm' },
+            'A2': { w: 420, h: 594, unit: 'mm' },
+            'A3': { w: 297, h: 420, unit: 'mm' },
+            'A4': { w: 210, h: 297, unit: 'mm' },
+            'A5': { w: 148, h: 210, unit: 'mm' },
+            'B5': { w: 176, h: 250, unit: 'mm' },
+            'Letter': { w: 8.5, h: 11, unit: 'in' },
+            'Legal': { w: 8.5, h: 14, unit: 'in' },
+            'Tabloid': { w: 11, h: 17, unit: 'in' },
+            'Executive': { w: 7.25, h: 10.5, unit: 'in' }
+        };
+
+        presetSelect.addEventListener('change', e => {
+            const val = e.target.value;
+            if (val !== 'custom' && standardSizes[val]) {
+                const s = standardSizes[val];
+                const targetRadio = document.querySelector(`input[name="resize-unit"][value="${s.unit}"]`);
+                if (targetRadio && !targetRadio.checked) {
+                    targetRadio.checked = true;
+                    // Trigger unit change manually so labels update, but without converting current values
+                    // since we will overwrite them right away.
+                    currentUnit = s.unit;
+                    wLabel.textContent = s.unit === 'mm' ? 'Genişlik (mm)' : 'Genişlik (inç)';
+                    hLabel.textContent = s.unit === 'mm' ? 'Yükseklik (mm)' : 'Yükseklik (inç)';
+                }
+                wInput.value = s.w;
+                hInput.value = s.h;
+                aspectRatio = s.w / s.h || 1;
+                $('#resize-content-scale-group').style.display = '';
+                initRadioGroups(body); // To refresh active class on radios
+            }
+        });
+
+        const setCustom = () => {
+            if (presetSelect.value !== 'custom') {
+                presetSelect.value = 'custom';
+            }
+        };
+
+        wInput.addEventListener('input', () => {
+            setCustom();
+            if (aspectCheck.checked && document.activeElement === wInput) {
+                hInput.value = parseFloat((wInput.value / aspectRatio).toFixed(2));
+            } else if (!aspectCheck.checked) {
+                aspectRatio = wInput.value / hInput.value || 1;
+            }
+        });
+        hInput.addEventListener('input', () => {
+            setCustom();
+            if (aspectCheck.checked && document.activeElement === hInput) {
+                wInput.value = parseFloat((hInput.value * aspectRatio).toFixed(2));
+            } else if (!aspectCheck.checked) {
+                aspectRatio = wInput.value / hInput.value || 1;
+            }
+        });
+        aspectCheck.addEventListener('change', () => {
+            if (aspectCheck.checked) aspectRatio = wInput.value / hInput.value || 1;
+        });
+
+        unitRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const newUnit = e.target.value;
+                if (currentUnit === newUnit) return;
+                
+                let w = parseFloat(wInput.value) || 0;
+                let h = parseFloat(hInput.value) || 0;
+
+                let wPt, hPt;
+                if (currentUnit === 'mm') { wPt = w / 25.4 * 72; hPt = h / 25.4 * 72; }
+                else if (currentUnit === 'in') { wPt = w * 72; hPt = h * 72; }
+
+                if (newUnit === 'percent') {
+                    wInput.value = 100;
+                    hInput.value = 100;
+                    wLabel.textContent = 'Genişlik (%)';
+                    hLabel.textContent = 'Yükseklik (%)';
+                    setCustom();
+                    $('#resize-content-scale-group').style.display = 'none';
+                } else {
+                    if (currentUnit === 'percent') {
+                        wInput.value = newUnit === 'mm' ? 210 : 8.27;
+                        hInput.value = newUnit === 'mm' ? 297 : 11.69;
+                        if (presetSelect.value !== 'custom') setCustom();
+                    } else {
+                        if (newUnit === 'mm') {
+                            wInput.value = parseFloat((wPt * 25.4 / 72).toFixed(2));
+                            hInput.value = parseFloat((hPt * 25.4 / 72).toFixed(2));
+                        } else if (newUnit === 'in') {
+                            wInput.value = parseFloat((wPt / 72).toFixed(2));
+                            hInput.value = parseFloat((hPt / 72).toFixed(2));
+                        }
+                    }
+                    wLabel.textContent = newUnit === 'mm' ? 'Genişlik (mm)' : 'Genişlik (inç)';
+                    hLabel.textContent = newUnit === 'mm' ? 'Yükseklik (mm)' : 'Yükseklik (inç)';
+                    $('#resize-content-scale-group').style.display = '';
+                }
+                
+                aspectRatio = wInput.value / hInput.value || 1;
+                currentUnit = newUnit;
+            });
         });
     }
 
@@ -1786,12 +1917,28 @@
     async function execResize() {
         const preset = $('#opt-resize-preset').value;
         let targetW, targetH;
+        let isPercent = false;
+        
         if (preset === 'custom') {
-            targetW = parseFloat($('#opt-resize-w').value) / 25.4 * 72;
-            targetH = parseFloat($('#opt-resize-h').value) / 25.4 * 72;
+            const unit = document.querySelector('input[name="resize-unit"]:checked').value;
+            const wVal = parseFloat($('#opt-resize-w').value) || 0;
+            const hVal = parseFloat($('#opt-resize-h').value) || 0;
+            
+            if (unit === 'mm') {
+                targetW = wVal / 25.4 * 72;
+                targetH = hVal / 25.4 * 72;
+            } else if (unit === 'in') {
+                targetW = wVal * 72;
+                targetH = hVal * 72;
+            } else if (unit === 'percent') {
+                isPercent = true;
+                targetW = wVal / 100;
+                targetH = hVal / 100;
+            }
         } else {
             [targetW, targetH] = PAGE_PRESETS[preset];
         }
+        
         const mode = document.querySelector('input[name="resize-mode"]:checked').value;
         const scope = document.querySelector('input[name="resize-scope"]:checked').value;
 
@@ -1806,18 +1953,32 @@
         for (let i = 0; i < pages.length; i++) {
             if (indices.includes(i)) {
                 const { width: origW, height: origH } = pages[i].getSize();
-                const newPage = newDoc.addPage([targetW, targetH]);
+                
+                let ptW = targetW;
+                let ptH = targetH;
+                if (isPercent) {
+                    ptW = origW * targetW;
+                    ptH = origH * targetH;
+                }
+                
+                const newPage = newDoc.addPage([ptW, ptH]);
                 let drawW, drawH, drawX, drawY;
 
-                if (mode === 'fit') {
-                    const scale = Math.min(targetW / origW, targetH / origH);
+                if (isPercent) {
+                    // Yüzde modunda: içerik orijinal boyutunda kalır, sayfa boyutu değişir
+                    drawW = origW;
+                    drawH = origH;
+                    drawX = (ptW - origW) / 2;
+                    drawY = (ptH - origH) / 2;
+                } else if (mode === 'fit') {
+                    const scale = Math.min(ptW / origW, ptH / origH);
                     drawW = origW * scale;
                     drawH = origH * scale;
-                    drawX = (targetW - drawW) / 2;
-                    drawY = (targetH - drawH) / 2;
+                    drawX = (ptW - drawW) / 2;
+                    drawY = (ptH - drawH) / 2;
                 } else {
-                    drawW = targetW;
-                    drawH = targetH;
+                    drawW = ptW;
+                    drawH = ptH;
                     drawX = 0;
                     drawY = 0;
                 }
