@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katlanabilir A4 Masa Takvimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style id="dynamic-page-style">
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+  </style>
+  <style>
+    :root {
+      --accent: #1e3a5f;
+      --accent-soft: #e8eef6;
+      --accent-text: #1e3a5f;
+      --weekend-bg: #f4f6f9;
+      --weekend-text: #64748b;
+
+      --official-bg: #fee2e2;
+      --official-text: #b91c1c;
+      --official-dot: #dc2626;
+
+      --bayram-bg: #dcfce7;
+      --bayram-text: #15803d;
+      --bayram-dot: #16a34a;
+
+      --kandil-line: #d97706;
+      --kandil-dot: #d97706;
+
+      --meb-bg: #e0f2fe;
+      --meb-text: #0369a1;
+      --meb-dot: #0284c7;
+
+      --meb-mark: #4f46e5;
+
+      --custom-bg: #f3e8ff;
+      --custom-text: #7e22ce;
+      --custom-dot: #9333ea;
+
+      --border: #d8dee6;
+      --text: #1e293b;
+      --muted: #64748b;
+      --fold-line: #cbd5e1;
+    }
+
+    body.theme-green {
+      --accent: #1b5e20;
+      --accent-soft: #e8f5e9;
+      --accent-text: #1b5e20;
+    }
+
+    body.theme-crimson {
+      --accent: #881337;
+      --accent-soft: #fff1f2;
+      --accent-text: #881337;
+    }
+
+    body.theme-bw {
+      --accent: #111111;
+      --accent-soft: #eeeeee;
+      --accent-text: #111111;
+      --weekend-bg: #f2f2f2;
+      --weekend-text: #444444;
+      --official-bg: #111111;
+      --official-text: #ffffff;
+      --official-dot: #111111;
+      --bayram-bg: #ffffff;
+      --bayram-text: #111111;
+      --bayram-dot: #111111;
+      --kandil-line: #111111;
+      --kandil-dot: #555555;
+      --meb-bg: #e5e5e5;
+      --meb-text: #111111;
+      --meb-dot: #666666;
+      --meb-mark: #111111;
+      --custom-bg: #ffffff;
+      --custom-text: #111111;
+      --custom-dot: #111111;
+      --border: #bdbdbd;
+      --text: #111111;
+      --muted: #444444;
+      --fold-line: #999999;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e9edf3;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ================= SIDEBAR (NO-PRINT) ================= */
+    .sidebar {
+      width: 340px;
+      min-width: 340px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      background: #ffffff;
+      border-right: 1px solid #d5dce6;
+      padding: 18px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      z-index: 10;
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .app-title h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .app-title .badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    .panel-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #eef1f5;
+    }
+
+    .panel-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    select, input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    select:focus, input:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .seg-group.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 6px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn:hover {
+      color: #0f172a;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #1e3a5f;
+      cursor: pointer;
+    }
+
+    details.editor-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    details.editor-box summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .meb-grid {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .meb-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meb-row label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .meb-dates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .meb-dates input[type="date"] {
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.05s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+
+    .btn-secondary {
+      background: #eef2f7;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .custom-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    .custom-chip button {
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* ================= PREVIEW STAGE ================= */
+    .stage {
+      flex: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 24px 40px;
+      overflow: auto;
+      gap: 12px;
+    }
+
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1122px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .stage-bar strong {
+      color: #0f172a;
+    }
+
+    /* ================= A4 SHEET ================= */
+    .a4-sheet {
+      background: #ffffff;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a4-sheet.landscape {
+      width: 297mm;
+      height: 210mm;
+      min-width: 297mm;
+      min-height: 210mm;
+    }
+
+    .a4-sheet.portrait {
+      width: 210mm;
+      height: 297mm;
+      min-width: 210mm;
+      min-height: 297mm;
+    }
+
+    /* 3 Equal Foldable Bands — clean, zero wasted header space */
+    .band {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 2.8mm 5.5mm;
+      position: relative;
+      transition: opacity 0.25s, filter 0.25s;
+      overflow: hidden;
+    }
+
+    .a4-sheet.portrait .band {
+      padding: 3mm 6mm;
+    }
+
+    .band + .band {
+      border-top: 0.25mm dashed transparent;
+    }
+
+    .a4-sheet.show-fold .band + .band {
+      border-top: 0.25mm dashed var(--fold-line);
+    }
+
+    /* Desk Pad (Sümen) Fold Simulation */
+    .band.tucked {
+      opacity: 0.16;
+      filter: grayscale(0.85);
+    }
+
+    .band.tucked::after {
+      content: "SÜMEN ALTINDA (KATLI)";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #0f172a;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(15, 23, 42, 0.04),
+        rgba(15, 23, 42, 0.04) 8px,
+        rgba(15, 23, 42, 0.08) 8px,
+        rgba(15, 23, 42, 0.08) 16px
+      );
+      pointer-events: none;
+    }
+
+    /* Months Grid inside each Band */
+    .months-grid {
+      display: grid;
+      gap: 3mm;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .a4-sheet.landscape .months-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .a4-sheet.portrait .months-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 2.6mm 4mm;
+    }
+
+    .month-card {
+      border: 0.25mm solid var(--border);
+      border-radius: 1.4mm;
+      padding: 1.5mm 1.8mm 1.4mm;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .month-name {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 9pt;
+      font-weight: 800;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9mm;
+      padding-bottom: 0.6mm;
+      border-bottom: 0.3mm solid var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .month-year-tag {
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .cal-table th {
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding: 0.3mm 0 0.7mm;
+    }
+
+    .cal-table th.wk-col {
+      width: 11%;
+      font-size: 5.8pt;
+      color: #94a3b8;
+      border-right: 0.2mm solid #e2e8f0;
+    }
+
+    .cal-table th.we {
+      color: var(--official-text);
+      opacity: 0.85;
+    }
+
+    .cal-table td {
+      text-align: center;
+      vertical-align: middle;
+      font-size: 8.4pt;
+      font-weight: 600;
+      padding: 0.35mm 0.25mm;
+      position: relative;
+      height: 5.7mm;
+      line-height: 1;
+    }
+
+    .a4-sheet.portrait .cal-table td {
+      height: 4.4mm;
+      font-size: 7.7pt;
+    }
+
+    .cal-table td.wk-num {
+      font-size: 5.8pt;
+      font-weight: 500;
+      color: #94a3b8;
+      border-right: 0.2mm solid #e2e8f0;
+    }
+
+    .cal-table td.we {
+      background: var(--weekend-bg);
+      color: var(--weekend-text);
+    }
+
+    .day-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.9mm;
+      position: relative;
+      cursor: pointer;
+    }
+
+    /* Event Styles */
+    .day-cell.ev-meb {
+      background: var(--meb-bg);
+      color: var(--meb-text);
+    }
+
+    .day-cell.ev-bayram {
+      background: var(--bayram-bg);
+      color: var(--bayram-text);
+      font-weight: 800;
+    }
+
+    .day-cell.ev-official {
+      background: var(--official-bg);
+      color: var(--official-text);
+      font-weight: 800;
+    }
+
+    .day-cell.ev-custom {
+      box-shadow: inset 0 0 0 0.35mm var(--custom-dot);
+      color: var(--custom-text);
+      font-weight: 800;
+    }
+
+    .day-cell.ev-kandil::after {
+      content: "";
+      position: absolute;
+      bottom: 0.35mm;
+      left: 20%;
+      right: 20%;
+      height: 0.6mm;
+      border-radius: 1mm;
+      background: var(--kandil-line);
+    }
+
+    .day-cell.ev-meb-mark::before {
+      content: "";
+      position: absolute;
+      top: 0.35mm;
+      right: 0.45mm;
+      width: 1.3mm;
+      height: 1.3mm;
+      border-radius: 50%;
+      background: var(--meb-mark);
+    }
+
+    .day-cell.ev-exam {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    body.theme-bw .day-cell.ev-exam {
+      background: #ffffff;
+      box-shadow: inset 0 -0.45mm 0 #111111;
+    }
+
+    .cal-table td.wk-num.edu-wk {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .cal-table td.wk-num.edu-wk-break {
+      color: var(--meb-dot);
+      font-weight: 700;
+    }
+
+    .academic-only {
+      display: none;
+    }
+
+    body.is-academic .academic-only {
+      display: flex;
+    }
+
+    body.is-academic details.academic-only {
+      display: block;
+    }
+
+    /* B&W Mode extra clarity */
+    body.theme-bw .day-cell.ev-bayram {
+      box-shadow: inset 0 0 0 0.4mm #111111;
+    }
+
+    body.theme-bw .day-cell.ev-meb {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ececec,
+        #ececec 1.2mm,
+        #ffffff 1.2mm,
+        #ffffff 2.4mm
+      );
+    }
+
+    body.theme-bw .day-cell.ev-custom {
+      box-shadow: inset 0 0 0 0.35mm #111111;
+      border-radius: 50%;
+    }
+
+    /* Per-Month Event Notes inside each Month Card */
+    .month-notes {
+      margin-top: auto;
+      padding-top: 1.1mm;
+      border-top: 0.2mm solid #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 0.6mm 2.2mm;
+      font-size: 6.5pt;
+      line-height: 1.28;
+      color: var(--text);
+      min-height: 8.5mm;
+    }
+
+    .a4-sheet.portrait .month-notes {
+      font-size: 6.3pt;
+      min-height: 6.5mm;
+      gap: 0.4mm 2.4mm;
+    }
+
+    .mn-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9mm;
+      white-space: nowrap;
+    }
+
+    .mn-dot {
+      width: 1.7mm;
+      height: 1.7mm;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .mn-item b {
+      font-weight: 700;
+    }
+
+    .note-line {
+      margin-top: 0.8mm;
+      border-bottom: 0.25mm dotted #cbd5e1;
+      height: 3.2mm;
+      width: 100%;
+    }
+
+    /* ================= PRINT RULES ================= */
+    @media print {
+      body {
+        background: #ffffff;
+        display: block;
+      }
+
+      .sidebar, .stage-bar {
+        display: none !important;
+      }
+
+      .stage {
+        padding: 0;
+        min-height: auto;
+        overflow: visible;
+        display: block;
+      }
+
+      .a4-sheet {
+        box-shadow: none;
+        margin: 0;
+      }
+
+      .band.tucked {
+        opacity: 1 !important;
+        filter: none !important;
+      }
+
+      .band.tucked::after {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="app-title">
+      <h1>Katlanabilir Masa Takvimi</h1>
+      <span class="badge">A4 · 3×4</span>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Yıl & Takvim Modu</div>
+      <div class="row">
+        <select id="yearSelect">
+          <option value="2026">2026</option>
+          <option value="2027" selected>2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+        </select>
+        <select id="modeSelect">
+          <option value="calendar" selected>Takvim Yılı (Oca–Ara)</option>
+          <option value="academic">Eğitim Yılı (Eyl–Ağu)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">A4 Katlama Düzeni</div>
+      <div class="seg-group" id="orientGroup">
+        <button class="seg-btn active" data-val="landscape">Yatay (4 Ay Yan Yana)</button>
+        <button class="seg-btn" data-val="portrait">Dikey (2×2 Blok)</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Sümen Altı Katlama Önizlemesi</div>
+      <div class="seg-group cols-4" id="foldPreviewGroup">
+        <button class="seg-btn active" data-band="all">Tam A4</button>
+        <button class="seg-btn" data-band="0">1. Bant</button>
+        <button class="seg-btn" data-band="1">2. Bant</button>
+        <button class="seg-btn" data-band="2">3. Bant</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Tema & Baskı Seçenekleri</div>
+      <select id="themeSelect">
+        <option value="default">Klasik Lacivert (Renkli)</option>
+        <option value="theme-green">Zümrüt Yeşil (Renkli)</option>
+        <option value="theme-crimson">Bordo (Renkli)</option>
+        <option value="theme-bw">Siyah-Beyaz (Lazer Yazıcı)</option>
+      </select>
+      <div class="toggle-list" style="margin-top:4px;">
+        <label class="toggle-item">
+          <span>Katlama çizgileri</span>
+          <input type="checkbox" id="chkFold" checked />
+        </label>
+        <label class="toggle-item">
+          <span>Ay altı özel gün notları</span>
+          <input type="checkbox" id="chkSummary" checked />
+        </label>
+        <label class="toggle-item">
+          <span id="lblWeekToggle">Hafta numaraları (H)</span>
+          <input type="checkbox" id="chkWeek" />
+        </label>
+        <label class="toggle-item academic-only">
+          <span>Ders haftası no (1–37)</span>
+          <input type="checkbox" id="chkEduWeek" checked />
+        </label>
+        <label class="toggle-item">
+          <span>Elle not çizgisi</span>
+          <input type="checkbox" id="chkNote" />
+        </label>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Otomatik Veri Katmanları</div>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <span class="toggle-left"><span class="swatch" style="background:#dc2626"></span> Resmi Tatiller</span>
+          <input type="checkbox" id="chkOfficial" checked />
+        </label>
+        <label class="toggle-item">
+          <span class="toggle-left"><span class="swatch" style="background:#16a34a"></span> Dini Bayramlar</span>
+          <input type="checkbox" id="chkBayram" checked />
+        </label>
+        <label class="toggle-item">
+          <span class="toggle-left"><span class="swatch" style="background:#d97706"></span> Kandiller & Ramazan</span>
+          <input type="checkbox" id="chkKandil" checked />
+        </label>
+        <label class="toggle-item">
+          <span class="toggle-left"><span class="swatch" style="background:#0284c7"></span> MEB Eğitim-Öğretim</span>
+          <input type="checkbox" id="chkMeb" checked />
+        </label>
+      </div>
+
+      <details class="editor-box">
+        <summary>Eğitim Dönemi Tarihlerini Düzenle</summary>
+        <div class="meb-grid">
+          <div class="meb-row">
+            <label>Okullar Açılır (1. Dönem)</label>
+            <input type="date" id="mebStart" value="2026-09-14" />
+          </div>
+          <div class="meb-row">
+            <label>1. Ara Tatil</label>
+            <div class="meb-dates">
+              <input type="date" id="mebAra1Start" value="2026-11-16" />
+              <input type="date" id="mebAra1End" value="2026-11-20" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>Yarıyıl Başlangıcı / 2. Dönem Başl.</label>
+            <div class="meb-dates">
+              <input type="date" id="mebTerm1End" value="2027-01-22" />
+              <input type="date" id="mebTerm2Start" value="2027-02-08" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>Yarıyıl Tatili Günleri (Takvimde Boyalı)</label>
+            <div class="meb-dates">
+              <input type="date" id="mebSemStart" value="2027-01-25" />
+              <input type="date" id="mebSemEnd" value="2027-02-05" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>2. Ara Tatil</label>
+            <div class="meb-dates">
+              <input type="date" id="mebAra2Start" value="2027-03-08" />
+              <input type="date" id="mebAra2End" value="2027-03-12" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>Okullar Kapanır</label>
+            <input type="date" id="mebEnd" value="2027-06-25" />
+          </div>
+        </div>
+      <details class="editor-box academic-only">
+        <summary>Öğretmen & Sınav Takvimi (Eğitim Modu)</summary>
+        <div class="meb-grid">
+          <label class="toggle-item">
+            <span style="font-size:11.5px;">Seminer & Uyum günlerini göster</span>
+            <input type="checkbox" id="chkSemUyum" checked />
+          </label>
+          <div class="meb-row">
+            <label>Öğr. Mesleki Çalışma (Seminer)</label>
+            <input type="date" id="mebSeminer" value="2026-09-01" />
+          </div>
+          <div class="meb-row">
+            <label>Uyum Haftası</label>
+            <div class="meb-dates">
+              <input type="date" id="mebUyumStart" value="2026-09-07" />
+              <input type="date" id="mebUyumEnd" value="2026-09-11" />
+            </div>
+          </div>
+          <label class="toggle-item" style="margin-top:4px;">
+            <span style="font-size:11.5px;">Yazılı / Sınav haftalarını göster</span>
+            <input type="checkbox" id="chkExams" checked />
+          </label>
+          <div class="meb-row">
+            <label>1. Dönem 1. Yazılı Haftası</label>
+            <div class="meb-dates">
+              <input type="date" id="ex1Start" value="2026-11-02" />
+              <input type="date" id="ex1End" value="2026-11-06" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>1. Dönem 2. Yazılı Haftası</label>
+            <div class="meb-dates">
+              <input type="date" id="ex2Start" value="2027-01-04" />
+              <input type="date" id="ex2End" value="2027-01-08" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>2. Dönem 1. Yazılı Haftası</label>
+            <div class="meb-dates">
+              <input type="date" id="ex3Start" value="2027-03-29" />
+              <input type="date" id="ex3End" value="2027-04-02" />
+            </div>
+          </div>
+          <div class="meb-row">
+            <label>2. Dönem 2. Yazılı Haftası</label>
+            <div class="meb-dates">
+              <input type="date" id="ex4Start" value="2027-06-07" />
+              <input type="date" id="ex4End" value="2027-06-11" />
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Kişisel Özel Gün Ekle</div>
+      <div class="row">
+        <input type="date" id="customDate" value="2027-04-15" />
+      </div>
+      <div class="row">
+        <input type="text" id="customTitle" placeholder="Örn: Doğum günü, LGS, Toplantı..." />
+        <button class="btn btn-secondary btn-sm" id="btnAddCustom" style="flex:0 0 auto;">Ekle</button>
+      </div>
+      <p class="hint-text">İpucu: Takvimde bir güne tıklayınca tarih otomatik seçilir.</p>
+      <div class="custom-list" id="customList"></div>
+    </div>
+
+    <div class="row" style="margin-top:auto; padding-top:4px;">
+      <button class="btn btn-primary" id="btnPrint">🖨️ A4 Yazdır / PDF</button>
+    </div>
+  </aside>
+
+  <!-- ================= PREVIEW STAGE ================= -->
+  <main class="stage">
+    <div class="stage-bar">
+      <div>Canlı A4 Önizleme — <strong id="stageInfo">2026–2027 · Yatay A4</strong></div>
+      <div>Güne tıklayarak özel not ekleyebilirsiniz</div>
+    </div>
+
+    <div class="a4-sheet landscape show-fold" id="sheet">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <script>
+    const MONTHS_TR = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+    const DAYS_TR = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
+
+    // Diyanet kesin takvim verileri (2026 & 2027 — vakithesaplama.diyanet.gov.tr)
+    const DIYANET_DATA = {
+      2026: [
+        { date: "2026-01-15", label: "Miraç Kandili", type: "kandil" },
+        { date: "2026-02-02", label: "Berat Kandili", type: "kandil" },
+        { date: "2026-02-19", label: "Ramazan Başlangıcı", type: "kandil" },
+        { date: "2026-03-16", label: "Kadir Gecesi", type: "kandil" },
+        { date: "2026-03-19", label: "Arefe", type: "kandil" },
+        { date: "2026-03-20", label: "Ramazan Bayramı 1.G", type: "bayram" },
+        { date: "2026-03-21", label: "Ramazan Bayramı 2.G", type: "bayram" },
+        { date: "2026-03-22", label: "Ramazan Bayramı 3.G", type: "bayram" },
+        { date: "2026-05-26", label: "Arefe", type: "kandil" },
+        { date: "2026-05-27", label: "Kurban Bayramı 1.G", type: "bayram" },
+        { date: "2026-05-28", label: "Kurban Bayramı 2.G", type: "bayram" },
+        { date: "2026-05-29", label: "Kurban Bayramı 3.G", type: "bayram" },
+        { date: "2026-05-30", label: "Kurban Bayramı 4.G", type: "bayram" },
+        { date: "2026-06-16", label: "Hicri Yılbaşı", type: "kandil" },
+        { date: "2026-06-25", label: "Aşure Günü", type: "kandil" },
+        { date: "2026-08-24", label: "Mevlid Kandili", type: "kandil" },
+        { date: "2026-12-10", label: "Üç Aylar & Regaib Kandili", type: "kandil" }
+      ],
+      2027: [
+        { date: "2027-01-04", label: "Miraç Kandili", type: "kandil" },
+        { date: "2027-01-22", label: "Berat Kandili", type: "kandil" },
+        { date: "2027-02-08", label: "Ramazan Başlangıcı", type: "kandil" },
+        { date: "2027-03-05", label: "Kadir Gecesi", type: "kandil" },
+        { date: "2027-03-08", label: "Arefe", type: "kandil" },
+        { date: "2027-03-09", label: "Ramazan Bayramı 1.G", type: "bayram" },
+        { date: "2027-03-10", label: "Ramazan Bayramı 2.G", type: "bayram" },
+        { date: "2027-03-11", label: "Ramazan Bayramı 3.G", type: "bayram" },
+        { date: "2027-05-15", label: "Arefe", type: "kandil" },
+        { date: "2027-05-16", label: "Kurban Bayramı 1.G", type: "bayram" },
+        { date: "2027-05-17", label: "Kurban Bayramı 2.G", type: "bayram" },
+        { date: "2027-05-18", label: "Kurban Bayramı 3.G", type: "bayram" },
+        { date: "2027-05-19", label: "Kurban Bayramı 4.G", type: "bayram" },
+        { date: "2027-06-06", label: "Hicri Yılbaşı", type: "kandil" },
+        { date: "2027-06-15", label: "Aşure Günü", type: "kandil" },
+        { date: "2027-08-13", label: "Mevlid Kandili", type: "kandil" },
+        { date: "2027-11-29", label: "Üç Ayların Başlangıcı", type: "kandil" },
+        { date: "2027-12-02", label: "Regaib Kandili", type: "kandil" },
+        { date: "2027-12-24", label: "Miraç Kandili", type: "kandil" }
+      ]
+    };
+
+    const OFFICIAL_HOLIDAYS = [
+      { m: 1, d: 1, label: "Yılbaşı" },
+      { m: 4, d: 23, label: "23 Nisan" },
+      { m: 5, d: 1, label: "1 Mayıs" },
+      { m: 5, d: 19, label: "19 Mayıs" },
+      { m: 7, d: 15, label: "15 Temmuz" },
+      { m: 8, d: 30, label: "30 Ağustos" },
+      { m: 10, d: 29, label: "Cumhuriyet Bayramı" }
+    ];
+
+    let state = {
+      year: 2027,
+      mode: "calendar",
+      orient: "landscape",
+      foldBand: "all",
+      theme: "default",
+      showFold: true,
+      showSummary: true,
+      showWeek: false,
+      showEduWeek: true,
+      showSemUyum: true,
+      showExams: true,
+      showNote: false,
+      showOfficial: true,
+      showBayram: true,
+      showKandil: true,
+      showMeb: true,
+      customEvents: loadCustomEvents()
+    };
+
+    function loadCustomEvents() {
+      try {
+        return JSON.parse(localStorage.getItem("katlanir_takvim_custom") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomEvents() {
+      localStorage.setItem("katlanir_takvim_custom", JSON.stringify(state.customEvents));
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function fmtKey(y, m, d) {
+      return `${y}-${pad(m)}-${pad(d)}`;
+    }
+
+    function getISOWeek(date) {
+      const tmp = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = tmp.getUTCDay() || 7;
+      tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+      return Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function getHijriEventsForYear(year) {
+      if (DIYANET_DATA[year]) return DIYANET_DATA[year];
+      const results = [];
+      try {
+        const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+          day: "numeric", month: "numeric"
+        });
+        for (let m = 0; m < 12; m++) {
+          const daysInM = new Date(year, m + 1, 0).getDate();
+          for (let d = 1; d <= daysInM; d++) {
+            const dt = new Date(year, m, d);
+            const parts = fmt.formatToParts(dt);
+            const hm = parseInt(parts.find(p => p.type === "month")?.value || "0", 10);
+            const hd = parseInt(parts.find(p => p.type === "day")?.value || "0", 10);
+            const key = fmtKey(year, m + 1, d);
+            if (hm === 1 && hd === 1) results.push({ date: key, label: "Hicri Yılbaşı", type: "kandil" });
+            if (hm === 1 && hd === 10) results.push({ date: key, label: "Aşure Günü", type: "kandil" });
+            if (hm === 3 && hd === 12) results.push({ date: key, label: "Mevlid Kandili", type: "kandil" });
+            if (hm === 7 && hd === 1) results.push({ date: key, label: "Üç Ayların Başlangıcı", type: "kandil" });
+            if (hm === 7 && hd <= 7 && dt.getDay() === 4) results.push({ date: key, label: "Regaib Kandili", type: "kandil" });
+            if (hm === 7 && hd === 27) results.push({ date: key, label: "Miraç Kandili", type: "kandil" });
+            if (hm === 8 && hd === 15) results.push({ date: key, label: "Berat Kandili", type: "kandil" });
+            if (hm === 9 && hd === 1) results.push({ date: key, label: "Ramazan Başlangıcı", type: "kandil" });
+            if (hm === 9 && hd === 27) results.push({ date: key, label: "Kadir Gecesi", type: "kandil" });
+            if (hm === 10 && hd >= 1 && hd <= 3) results.push({ date: key, label: `Ramazan Bayramı ${hd}.G`, type: "bayram" });
+            if (hm === 12 && hd === 9) results.push({ date: key, label: "Arefe", type: "kandil" });
+            if (hm === 12 && hd >= 10 && hd <= 13) results.push({ date: key, label: `Kurban Bayramı ${hd - 9}.G`, type: "bayram" });
+          }
+        }
+      } catch (e) {}
+      return results;
+    }
+
+    function expandRange(startStr, endStr, label, type, inSummary = true) {
+      if (!startStr || !endStr) return [];
+      const res = [];
+      const cur = new Date(startStr + "T00:00:00");
+      const end = new Date(endStr + "T00:00:00");
+      let guard = 0;
+      while (cur <= end && guard++ < 40) {
+        res.push({
+          date: fmtKey(cur.getFullYear(), cur.getMonth() + 1, cur.getDate()),
+          label,
+          type,
+          inSummary
+        });
+        cur.setDate(cur.getDate() + 1);
+      }
+      return res;
+    }
+
+    function buildEventsMap(yearsNeeded) {
+      const map = {};
+      const add = (date, label, type, inSummary = true) => {
+        if (!date) return;
+        if (!map[date]) map[date] = [];
+        map[date].push({ label, type, inSummary });
+      };
+
+      yearsNeeded.forEach(y => {
+        if (state.showOfficial) {
+          OFFICIAL_HOLIDAYS.forEach(h => add(fmtKey(y, h.m, h.d), h.label, "official"));
+        }
+        getHijriEventsForYear(y).forEach(ev => {
+          if (ev.type === "bayram" && state.showBayram) add(ev.date, ev.label, "bayram");
+          if (ev.type === "kandil" && state.showKandil) add(ev.date, ev.label, "kandil");
+        });
+      });
+
+      if (state.showMeb) {
+        const start = document.getElementById("mebStart").value;
+        const a1s = document.getElementById("mebAra1Start").value;
+        const a1e = document.getElementById("mebAra1End").value;
+        const t1e = document.getElementById("mebTerm1End").value;
+        const t2s = document.getElementById("mebTerm2Start").value;
+        const ss = document.getElementById("mebSemStart").value;
+        const se = document.getElementById("mebSemEnd").value;
+        const a2s = document.getElementById("mebAra2Start").value;
+        const a2e = document.getElementById("mebAra2End").value;
+        const end = document.getElementById("mebEnd").value;
+
+        const isAc = state.mode === "academic";
+
+        if (isAc) {
+          if (start) add(start, "1. Dönem Başl.", "meb-mark");
+          if (t1e) add(t1e, "1. Dönem Karne", "meb-mark");
+          if (t2s) add(t2s, "2. Dönem Başl.", "meb-mark");
+          if (end) add(end, "2. Dönem Karne", "meb-mark");
+
+          if (state.showSemUyum) {
+            const seminer = document.getElementById("mebSeminer").value;
+            const uyumS = document.getElementById("mebUyumStart").value;
+            const uyumE = document.getElementById("mebUyumEnd").value;
+            if (seminer) add(seminer, "Öğr. Mesleki Çal.", "meb-mark");
+            if (uyumS && uyumE) {
+              const uS = new Date(uyumS + "T00:00:00");
+              const uE = new Date(uyumE + "T00:00:00");
+              if (uS.getMonth() === uE.getMonth()) {
+                add(uyumS, `Uyum (${uS.getDate()}–${uE.getDate()})`, "meb-mark");
+              } else {
+                add(uyumS, "Uyum Haftası", "meb-mark");
+              }
+            }
+          }
+
+          if (state.showExams) {
+            [
+              ["ex1Start", "ex1End", "1.D 1.Yazılı"],
+              ["ex2Start", "ex2End", "1.D 2.Yazılı"],
+              ["ex3Start", "ex3End", "2.D 1.Yazılı"],
+              ["ex4Start", "ex4End", "2.D 2.Yazılı"]
+            ].forEach(([sId, eId, lbl]) => {
+              const sVal = document.getElementById(sId).value;
+              const eVal = document.getElementById(eId).value;
+              expandRange(sVal, eVal, lbl, "exam", true).forEach(e => add(e.date, e.label, e.type, e.inSummary));
+            });
+          }
+        } else {
+          if (start) add(start, "Okullar Açılır", "meb-mark");
+          if (t1e) add(t1e, "Yarıyıl Tatili Başl.", "meb-mark");
+          if (t2s) add(t2s, "Okullar Açılır", "meb-mark");
+          if (end) add(end, "Okullar Kapanır", "meb-mark");
+        }
+
+        expandRange(a1s, a1e, isAc ? "1. Ara Tatil" : "Ara Tatil", "meb", true).forEach(e => add(e.date, e.label, e.type, e.inSummary));
+        expandRange(ss, se, "Yarıyıl Tatili", "meb", false).forEach(e => add(e.date, e.label, e.type, e.inSummary));
+        expandRange(a2s, a2e, isAc ? "2. Ara Tatil" : "Ara Tatil", "meb", true).forEach(e => add(e.date, e.label, e.type, e.inSummary));
+      }
+
+      state.customEvents.forEach(ce => {
+        add(ce.date, ce.title, "custom");
+      });
+
+      return map;
+    }
+
+    function dotColorFor(type) {
+      if (type === "official") return "var(--official-dot)";
+      if (type === "bayram") return "var(--bayram-dot)";
+      if (type === "kandil") return "var(--kandil-dot)";
+      if (type === "meb") return "var(--meb-dot)";
+      if (type === "meb-mark") return "var(--meb-mark)";
+      if (type === "exam") return "#d97706";
+      return "var(--custom-dot)";
+    }
+
+    // Compute active MEB teaching week map (Monday ISO key -> week number or 'T' for holiday)
+    function buildEduWeekMap() {
+      const wkMap = {};
+      const startStr = document.getElementById("mebStart").value;
+      const endStr = document.getElementById("mebEnd").value;
+      if (!startStr || !endStr) return wkMap;
+
+      const toMon = d => {
+        const c = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const offset = (c.getDay() + 6) % 7;
+        c.setDate(c.getDate() - offset);
+        return c;
+      };
+
+      const breakRanges = [
+        [document.getElementById("mebAra1Start").value, document.getElementById("mebAra1End").value],
+        [document.getElementById("mebSemStart").value, document.getElementById("mebSemEnd").value],
+        [document.getElementById("mebAra2Start").value, document.getElementById("mebAra2End").value]
+      ].filter(([s, e]) => s && e).map(([s, e]) => [new Date(s + "T00:00:00"), new Date(e + "T00:00:00")]);
+
+      const cur = toMon(new Date(startStr + "T00:00:00"));
+      const last = toMon(new Date(endStr + "T00:00:00"));
+      let wkNum = 1;
+      let guard = 0;
+
+      while (cur <= last && guard++ < 50) {
+        const key = fmtKey(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+        // Check Wednesday of that week against break ranges
+        const wed = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 2);
+        const isBreak = breakRanges.some(([bs, be]) => wed >= bs && wed <= be);
+        if (isBreak) {
+          wkMap[key] = "T";
+        } else {
+          wkMap[key] = wkNum++;
+        }
+        cur.setDate(cur.getDate() + 7);
+      }
+      return wkMap;
+    }
+
+    // Build ultra-compact per-month summary (no month name needed, merges consecutive ranges & same-day labels)
+    function summarizeMonthEvents(y, m, eventsMap) {
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const rawGroups = [];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = fmtKey(y, m + 1, d);
+        const evs = (eventsMap[key] || []).filter(e => e.inSummary !== false);
+        evs.forEach(ev => {
+          const baseLabel = ev.label.replace(/\s+\d+\.G$/, "");
+          const last = rawGroups[rawGroups.length - 1];
+          if (
+            last &&
+            last.baseLabel === baseLabel &&
+            last.type === ev.type &&
+            last.endDay === d - 1 &&
+            (ev.type === "meb" || ev.type === "bayram" || ev.type === "exam")
+          ) {
+            last.endDay = d;
+          } else {
+            rawGroups.push({ startDay: d, endDay: d, baseLabel, type: ev.type });
+          }
+        });
+      }
+
+      // Merge single-day events that fall on the exact same day (e.g., "22 Berat, Tatil Başl.")
+      const merged = [];
+      rawGroups.forEach(g => {
+        const isSingle = g.startDay === g.endDay;
+        const prev = merged[merged.length - 1];
+        if (isSingle && prev && prev.isSingle && prev.startDay === g.startDay) {
+          prev.label += `, ${g.baseLabel}`;
+        } else {
+          let dayStr = isSingle ? String(g.startDay) : `${g.startDay}–${g.endDay}`;
+          let label = g.baseLabel;
+          // Special case for "Uyum (7–11)" so day number isn't duplicated
+          const uyumMatch = label.match(/^Uyum \((\d+–\d+)\)$/);
+          if (uyumMatch) {
+            dayStr = uyumMatch[1];
+            label = "Uyum";
+          }
+          merged.push({
+            startDay: g.startDay,
+            isSingle,
+            dayStr,
+            label,
+            type: g.type
+          });
+        }
+      });
+
+      return merged;
+    }
+
+    function renderMonthCard(y, m, eventsMap, eduWeekMap) {
+      const firstDay = new Date(y, m, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const useEduWeek = state.mode === "academic" && state.showEduWeek;
+      const showWkCol = useEduWeek || state.showWeek;
+
+      let headHtml = "<tr>";
+      if (showWkCol) headHtml += `<th class="wk-col">${useEduWeek ? "DH" : "H"}</th>`;
+      DAYS_TR.forEach((d, idx) => {
+        headHtml += `<th class="${idx >= 5 ? "we" : ""}">${d}</th>`;
+      });
+      headHtml += "</tr>";
+
+      let bodyHtml = "";
+      let day = 1;
+      for (let row = 0; row < 6; row++) {
+        if (day > daysInMonth) break;
+        bodyHtml += "<tr>";
+        if (showWkCol) {
+          const refDate = new Date(y, m, Math.min(day, daysInMonth));
+          if (useEduWeek) {
+            const mon = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate() - ((refDate.getDay() + 6) % 7));
+            const monKey = fmtKey(mon.getFullYear(), mon.getMonth() + 1, mon.getDate());
+            const val = eduWeekMap[monKey];
+            if (val === "T") {
+              bodyHtml += `<td class="wk-num edu-wk-break" title="Tatil Haftası">T</td>`;
+            } else if (val) {
+              bodyHtml += `<td class="wk-num edu-wk" title="${val}. Ders Haftası">${val}</td>`;
+            } else {
+              bodyHtml += `<td class="wk-num">·</td>`;
+            }
+          } else {
+            bodyHtml += `<td class="wk-num">${getISOWeek(refDate)}</td>`;
+          }
+        }
+        for (let col = 0; col < 7; col++) {
+          const isWe = col >= 5 ? "we" : "";
+          if ((row === 0 && col < startOffset) || day > daysInMonth) {
+            bodyHtml += `<td class="${isWe}"></td>`;
+          } else {
+            const key = fmtKey(y, m + 1, day);
+            const evs = eventsMap[key] || [];
+            const classes = ["day-cell"];
+            if (evs.some(e => e.type === "exam")) classes.push("ev-exam");
+            if (evs.some(e => e.type === "meb")) classes.push("ev-meb");
+            if (evs.some(e => e.type === "bayram")) classes.push("ev-bayram");
+            if (evs.some(e => e.type === "official")) classes.push("ev-official");
+            if (evs.some(e => e.type === "kandil")) classes.push("ev-kandil");
+            if (evs.some(e => e.type === "meb-mark")) classes.push("ev-meb-mark");
+            if (evs.some(e => e.type === "custom")) classes.push("ev-custom");
+
+            const titleAttr = evs.length
+              ? ` title="${day} ${MONTHS_TR[m]} ${y}: ${evs.map(e => e.label).join(" · ")}"`
+              : ` title="${day} ${MONTHS_TR[m]} ${y} (not eklemek için tıklayın)"`;
+
+            bodyHtml += `<td class="${isWe}"><span class="${classes.join(" ")}" data-date="${key}"${titleAttr}>${day}</span></td>`;
+            day++;
+          }
+        }
+        bodyHtml += "</tr>";
+      }
+
+      const items = summarizeMonthEvents(y, m, eventsMap);
+      let notesHtml = "";
+      if (state.showSummary) {
+        notesHtml = `
+          <div class="month-notes">
+            ${items.map(it =>
+              `<span class="mn-item"><span class="mn-dot" style="background:${dotColorFor(it.type)}"></span><b>${it.dayStr}</b> ${it.label}</span>`
+            ).join("")}
+            ${state.showNote ? `<div class="note-line"></div>` : ""}
+          </div>
+        `;
+      } else if (state.showNote) {
+        notesHtml = `<div class="month-notes"><div class="note-line"></div></div>`;
+      }
+
+      return `
+        <div class="month-card">
+          <div class="month-name">
+            <span>${MONTHS_TR[m]}</span>
+            <span class="month-year-tag">${y}</span>
+          </div>
+          <table class="cal-table">
+            <thead>${headHtml}</thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+          ${notesHtml}
+        </div>
+      `;
+    }
+
+    function render() {
+      const sheet = document.getElementById("sheet");
+      const bodyClasses = [];
+      if (state.theme !== "default") bodyClasses.push(state.theme);
+      if (state.mode === "academic") bodyClasses.push("is-academic");
+      document.body.className = bodyClasses.join(" ");
+      sheet.className = `a4-sheet ${state.orient} ${state.showFold ? "show-fold" : ""}`;
+
+      document.getElementById("dynamic-page-style").textContent =
+        `@page { size: A4 ${state.orient}; margin: 0; }`;
+
+      const monthsList = [];
+      if (state.mode === "calendar") {
+        for (let m = 0; m < 12; m++) monthsList.push({ y: state.year, m });
+      } else {
+        const startY = state.year - 1;
+        for (let i = 0; i < 12; i++) {
+          const m = (8 + i) % 12;
+          const y = i < 4 ? startY : state.year;
+          monthsList.push({ y, m });
+        }
+      }
+
+      const yearsNeeded = [...new Set(monthsList.map(x => x.y))];
+      const eventsMap = buildEventsMap(yearsNeeded);
+      const eduWeekMap = state.mode === "academic" ? buildEduWeekMap() : {};
+
+      const titlePrefix = state.mode === "calendar"
+        ? `${state.year}`
+        : `${state.year - 1}–${state.year} Eğitim Yılı`;
+
+      document.getElementById("stageInfo").textContent =
+        `${titlePrefix} · ${state.orient === "landscape" ? "Yatay A4 (297×210 mm)" : "Dikey A4 (210×297 mm)"}`;
+
+      let html = "";
+      for (let b = 0; b < 3; b++) {
+        const bandMonths = monthsList.slice(b * 4, b * 4 + 4);
+        const isTucked = state.foldBand !== "all" && String(b) !== String(state.foldBand);
+
+        html += `
+          <section class="band ${isTucked ? "tucked" : ""}">
+            <div class="months-grid">
+              ${bandMonths.map(({ y, m }) => renderMonthCard(y, m, eventsMap, eduWeekMap)).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      sheet.innerHTML = html;
+
+      // Click any day cell to prefill custom date input
+      sheet.querySelectorAll(".day-cell[data-date]").forEach(el => {
+        el.addEventListener("click", () => {
+          document.getElementById("customDate").value = el.dataset.date;
+          document.getElementById("customTitle").focus();
+        });
+      });
+
+      renderCustomList();
+    }
+
+    function renderCustomList() {
+      const box = document.getElementById("customList");
+      if (!state.customEvents.length) {
+        box.innerHTML = `<span class="hint-text">Henüz kişisel gün eklenmedi.</span>`;
+        return;
+      }
+      box.innerHTML = state.customEvents
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map((ev, idx) => `
+          <div class="custom-chip">
+            <span><b>${ev.date}</b> · ${ev.title}</span>
+            <button data-idx="${idx}" title="Sil">✕</button>
+          </div>
+        `).join("");
+
+      box.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.customEvents.splice(Number(btn.dataset.idx), 1);
+          saveCustomEvents();
+          render();
+        });
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("yearSelect").addEventListener("change", e => {
+      state.year = Number(e.target.value);
+      render();
+    });
+
+    document.getElementById("modeSelect").addEventListener("change", e => {
+      state.mode = e.target.value;
+      render();
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", e => {
+      state.theme = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll("#orientGroup .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#orientGroup .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.orient = btn.dataset.val;
+        render();
+      });
+    });
+
+    document.querySelectorAll("#foldPreviewGroup .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#foldPreviewGroup .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.foldBand = btn.dataset.band;
+        render();
+      });
+    });
+
+    const toggleMap = {
+      chkFold: "showFold",
+      chkSummary: "showSummary",
+      chkWeek: "showWeek",
+      chkEduWeek: "showEduWeek",
+      chkSemUyum: "showSemUyum",
+      chkExams: "showExams",
+      chkNote: "showNote",
+      chkOfficial: "showOfficial",
+      chkBayram: "showBayram",
+      chkKandil: "showKandil",
+      chkMeb: "showMeb"
+    };
+
+    Object.entries(toggleMap).forEach(([id, key]) => {
+      document.getElementById(id).addEventListener("change", e => {
+        state[key] = e.target.checked;
+        render();
+      });
+    });
+
+    [
+      "mebStart",
+      "mebAra1Start", "mebAra1End", "mebTerm1End", "mebTerm2Start",
+      "mebSemStart", "mebSemEnd", "mebAra2Start", "mebAra2End", "mebEnd",
+      "mebSeminer", "mebUyumStart", "mebUyumEnd",
+      "ex1Start", "ex1End", "ex2Start", "ex2End", "ex3Start", "ex3End", "ex4Start", "ex4End"
+    ].forEach(id => document.getElementById(id).addEventListener("change", render));
+
+    document.getElementById("btnAddCustom").addEventListener("click", () => {
+      const date = document.getElementById("customDate").value;
+      const title = document.getElementById("customTitle").value.trim();
+      if (!date || !title) return;
+      state.customEvents.push({ date, title });
+      document.getElementById("customTitle").value = "";
+      saveCustomEvents();
+      render();
+    });
+
+    document.getElementById("customTitle").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btnAddCustom").click();
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    render();
+  </script>
+</body>
+</html>
